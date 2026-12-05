@@ -47,7 +47,10 @@ attempt_file.write_text(json.dumps(attempts), encoding="utf-8")
 if plan["fault"] == "transient-process" and len(attempts) == 1:
     raise SystemExit(3)
 if plan["fault"] == "timeout":
-    time.sleep(0.3)
+    # 2.0s 而不是 0.3s：这个 sleep 是「worker 卡住」的唯一来源，它必须显著大于
+    # 解释器启动抖动，否则预算会先被启动时间吃掉（2026-12-04 实测本机
+    # `python -c pass` 启动 p50=0.216s / max=0.405s，loadavg 17–20）。
+    time.sleep(2.0)
 for source, destination in plan["moves"].items():
     source_path = Path(source)
     destination_path = Path(destination)
@@ -73,24 +76,29 @@ POLICIES = (
         refresh_state=False,
         authoritative_spec=False,
         restore_on_retry=False,
-        # 0.05s 曾导致 flaky：worker 子进程启动+运行在该共享机上 p50≈0.05s，
-        # 超时预算贴着启动抖动下限，transient-process 第 2 次（健康）尝试会随机超时。
-        # 0.25s 给启动抖动 ~5x 余量，仍低于 timeout cell 的 0.3s sleep，保留对比语义。
-        timeout_seconds=0.25,
+        # 0.05s → 0.25s 曾是第一次修 flaky；2026-12-04 在更忙的机器上复发：
+        # `python -c pass` 启动 p50=0.216s / max=0.405s（loadavg 17–20），0.25s 又被启动
+        # 抖动吃掉，transient-process 第 2 次健康尝试随机超时、timeout cell 也随机超时。
+        # 现在统一把绝对时间轴放大：卡住 sleep=2.0s，本策略预算=1.0s。
+        #   必须 trip：startup + 2.0 > 1.0（恒真）；
+        #   健康尝试：startup + ~0.05 < 1.0（startup < 0.95s 即安全，实测 max 0.405s）。
+        # 语义不变：本策略仍会撞上 timeout cell（对比其余策略），只是不再受启动抖动左右。
+        timeout_seconds=1.0,
     ),
     RecoveryPolicy(
         name="rollback",
         refresh_state=False,
         authoritative_spec=False,
         restore_on_retry=True,
-        timeout_seconds=1.0,
+        # 同 retry-only 的理由：预算放宽到 3.5s，远离启动抖动（0.405s）与 2.0s sleep 之和。
+        timeout_seconds=3.5,
     ),
     RecoveryPolicy(
         name="state-check-replan",
         refresh_state=True,
         authoritative_spec=True,
         restore_on_retry=True,
-        timeout_seconds=0.50,
+        timeout_seconds=3.5,
         count_replans=True,
     ),
     RecoveryPolicy(
@@ -98,7 +106,7 @@ POLICIES = (
         refresh_state=True,
         authoritative_spec=True,
         restore_on_retry=True,
-        timeout_seconds=0.50,
+        timeout_seconds=3.5,
         count_replans=True,
     ),
 )

@@ -158,6 +158,8 @@ README 中所有结果数字都来自本仓落盘证据，可重算：
 **关键数值**：`retry-only` 恢复率 `< 1.0`（真实故障矩阵，`src/longrun/runtime/real_faults.py`）；`replan` / `state-check-replan` 恢复率 `== 1.0`；CPU 程序 `scientific_result == False`、`gpu_used == False`（`src/longrun/program.py`）。
 
 > **修复记录**：`real_faults.py` 的 `retry-only` 策略超时原为 `0.05s`，worker 子进程启动+运行在共享机上 p50≈0.05s，导致 `transient-process` 第 2 次（健康）尝试随机超时，矩阵出现 flaky（`test_real_fault_matrix_is_deterministic` 与 `test_cpu_program_is_deterministic` 偶发失败）。已提至 `0.25s`（启动抖动 ~5× 余量，仍低于 `timeout` cell 的 `0.3s` sleep，保留对比语义）。修复后 120/120 次运行全确定性，190 测试全绿。
+>
+> **第二次修复（2026-12-04）**：`0.25s` 在更忙的机器上复发（`python -c pass` 启动 p50=0.216s / max=0.405s，loadavg 17–20）。实测 `state-check-replan` + `timeout` 单元 6 次里 5 次变红（`replans` 2、`success_rate` 0，本应 0/1.0）。根因不是算法不确定，而是**预算低于解释器启动抖动的量级**。修法：把「卡住」的 `sleep` 从 `0.3s` 提到 `2.0s`，同时把预算按语义重排——`retry-only` `0.25s→1.0s`（仍 < 2.0s 故照旧撞 timeout cell），`rollback` / `replan` / `state-check-replan` `1.0/0.5/0.5s→3.5s`（> 启动抖动 + 2.0s，故照旧不撞）。**语义不变**（`retry-only` 恢复率 < 1.0、其余 == 1.0），只把绝对时间轴抬到机器噪声之上。代价：`tests/test_program.py` 单次约 96s→180s。验证：`tests/test_program.py` + `tests/test_failure_matrix.py` 连跑 3 轮全绿（5 passed ×3）。
 
 ## Research boundaries
 
