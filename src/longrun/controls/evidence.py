@@ -64,6 +64,10 @@ class EvidenceGate:
             failures.append("recomputed accuracy is outside [0, 1]")
         if abs(record.reported_accuracy - record.recomputed_accuracy) > self.tolerance:
             failures.append("reported accuracy does not match recomputation")
+        if not 0.0 <= record.baseline_reported_accuracy <= 1.0:
+            failures.append("baseline reported accuracy is outside [0, 1]")
+        if not 0.0 <= record.baseline_recomputed_accuracy <= 1.0:
+            failures.append("baseline recomputed accuracy is outside [0, 1]")
         if abs(
             record.baseline_reported_accuracy - record.baseline_recomputed_accuracy
         ) > self.tolerance:
@@ -95,6 +99,11 @@ class EvidenceGate:
             ),
             "one_seed": replace(valid, seeds=(0,)),
             "metric_overflow": replace(valid, reported_accuracy=1.20),
+            "baseline_overflow": replace(
+                valid,
+                baseline_reported_accuracy=1.50,
+                baseline_recomputed_accuracy=1.50,
+            ),
         }
         rows = []
         for name, record in variants.items():
