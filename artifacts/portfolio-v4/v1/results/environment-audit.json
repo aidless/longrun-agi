@@ -12,13 +12,13 @@
     "model": "AMD Ryzen 7 5800H with Radeon Graphics"
   },
   "disk": {
-    "free_bytes": 69076410368,
+    "free_bytes": 27303186432,
     "path": "/home/liuzewen/F:\\deepseek/longrun-agi",
     "total_bytes": 657190785024,
-    "used_bytes": 588114374656,
-    "used_percent": 89.49
+    "used_bytes": 629887598592,
+    "used_percent": 95.85
   },
-  "generated_at": "2026-11-14T02:51:09.269159+00:00",
+  "generated_at": "2026-12-05T04:17:21.754667+00:00",
   "gpu": {
     "count": 1,
     "devices": [
@@ -36,9 +36,9 @@
     "usable_accelerator_established": true
   },
   "memory": {
-    "available_bytes": 6710095872,
-    "swap_total_bytes": 17179860992,
-    "total_bytes": 16076922880
+    "available_bytes": 5583720448,
+    "swap_total_bytes": 16904118272,
+    "total_bytes": 16076898304
   },
   "optional_ml_packages": {
     "accelerate": true,
@@ -49,8 +49,8 @@
   "platform": {
     "distribution": "Ubuntu 24.04.5 LTS",
     "machine": "x86_64",
-    "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.39",
-    "release": "7.0.0-42-generic",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "release": "7.0.0-44-generic",
     "system": "Linux"
   },
   "python": {

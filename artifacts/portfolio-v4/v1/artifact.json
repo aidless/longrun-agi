@@ -38,7 +38,7 @@
     "source_sha256": {
       "scripts/audit_portfolio.py": "56db35a8d7dff96654462da2f5e1b026bcc32636306e28ec12a70417bfc23854",
       "tests/test_portfolio.py": "00de87554165256cf9b7e1d102b840716a0411e0ae90779b6fa771f17f59bca0",
-      "Makefile": "5e8a4c1381c1babe1f2a92187a9c1120246deef91125d347844217039b226121",
+      "Makefile": "6cb11597444cd62c23d415f10bb83d033dfd746c6dfb25745421ca057520efe8",
       ".github/workflows/ci.yml": "c1497db8b876f2dde983347c980a9def1fc91f5371d53b176d1ad7ce300e9cf7"
     },
     "source_sha256_policy": "source_sha256 只钉可执行输入（审计脚本、其测试、Makefile、CI 定义）——这些文件一变，记录下来的 checks/outputs 就不再可复算，必须重新封存。文档与 research-manifest.json 会随仓库演进（新增 artifact 就改 manifest），把它们钉进同一张表会让 CI 永久红，故改记在 documents_sha256_at_revision 里作快照，其内容约束由 _document_checks / _manifest_checks 承担。改动记录见 artifacts/portfolio-v4/v1/RECORD-AMENDMENT.md（2026-11-13）。",
@@ -60,8 +60,8 @@
     }
   },
   "outputs": {
-    "results/portfolio-audit.json": "bcc9d87308e4283ef812451790bbde8cfeeebf4537560a09f9ca12de337a2e35",
-    "results/environment-audit.json": "6cf1996b088b689fa138088abf5dd4d4a134db860822bfee020e5d3f77e5988e"
+    "results/portfolio-audit.json": "7db8dd225281d725c9291e71d6cdd90146d82e95237bfce35d4a7c05fc0869ac",
+    "results/environment-audit.json": "6e80bbd0bb3d04c708b1b7527f71b7d6e646ad5dae4dacb56a523748fb61f3ab"
   },
   "checks": {
     "unit_tests": "190 passed",
@@ -97,5 +97,5 @@
     "No external benchmark or leaderboard result.",
     "No novelty assessment or publication claim."
   ],
-  "reverified_at": "2026-11-13T00:00:00Z"
+  "reverified_at": "2026-12-04T00:00:00Z"
 }
