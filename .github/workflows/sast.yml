@@ -6,6 +6,10 @@ on:
 permissions:
   contents: read
   security-events: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   gitleaks:
     runs-on: ubuntu-latest
