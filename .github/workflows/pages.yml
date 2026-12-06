@@ -18,6 +18,7 @@ concurrency:
 
 jobs:
   deploy:
+    timeout-minutes: 30
     permissions:
       pages: write
       id-token: write
