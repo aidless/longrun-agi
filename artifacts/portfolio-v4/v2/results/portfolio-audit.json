@@ -1,0 +1,909 @@
+{
+  "schema_version": 1,
+  "generated_at": "2027-01-01T11:11:09.680957+00:00",
+  "project": {
+    "id": "longrun-agi-20261027",
+    "title": "LongRun-AGI: CPU-first long-horizon continual agent harness",
+    "phase": "CPU-bootstrap",
+    "iteration": 15
+  },
+  "status": "pass",
+  "integrity_ok": true,
+  "counts": {
+    "documents": 5,
+    "experiments": 18,
+    "artifacts": 22,
+    "verified_outputs": 30,
+    "work_packages": 8,
+    "checks": 83,
+    "checks_passed": 83
+  },
+  "work_packages": {
+    "P1": {
+      "status": "cpu-symbolic-probe"
+    },
+    "P2": {
+      "status": "implemented-v2-cpu-substrate"
+    },
+    "P3": {
+      "status": "implemented-v2-cpu-substrate"
+    },
+    "P4": {
+      "status": "cpu-weak-calibration-probe"
+    },
+    "P5": {
+      "status": "implemented-v2-cpu-substrate"
+    },
+    "P6": {
+      "status": "cpu-weak-monitor-probe"
+    },
+    "P7": {
+      "status": "implemented-v2-cpu-substrate"
+    },
+    "P8": {
+      "status": "cpu-weak-controller-probe"
+    }
+  },
+  "artifacts": [
+    {
+      "name": "cpu-bootstrap-v0",
+      "path": "artifacts/cpu-bootstrap-v0/v1/artifact.json",
+      "version": 1,
+      "status": "harness-validation",
+      "scientific_result": false,
+      "outputs_match": true,
+      "self_reference": false,
+      "outputs": [
+        {
+          "path": "results/clear-eval.json",
+          "expected": "6d503364c11856e782a83e0423cd7291db8edb8a43b286444127599ed1a1e831",
+          "actual": "6d503364c11856e782a83e0423cd7291db8edb8a43b286444127599ed1a1e831",
+          "match": true
+        },
+        {
+          "path": "results/clear-faults.json",
+          "expected": "4a57d01d5ee9fcade67e62746e314efb3ab3c6631066c9a2b155a0ff2e2b2bf1",
+          "actual": "4a57d01d5ee9fcade67e62746e314efb3ab3c6631066c9a2b155a0ff2e2b2bf1",
+          "match": true
+        },
+        {
+          "path": "results/controls-audit.json",
+          "expected": "ae70ef733d1f66b0048043c57f147d8956f59a3f22203f76225d184e55216283",
+          "actual": "ae70ef733d1f66b0048043c57f147d8956f59a3f22203f76225d184e55216283",
+          "match": true
+        },
+        {
+          "path": "results/provmem-audit.json",
+          "expected": "fc5021fcfebdc94272394b9c48f80eb0f84305d1191a50c547e7c37ba9b8086a",
+          "actual": "fc5021fcfebdc94272394b9c48f80eb0f84305d1191a50c547e7c37ba9b8086a",
+          "match": true
+        }
+      ]
+    },
+    {
+      "name": "factorial-attribution-v0",
+      "path": "artifacts/factorial-attribution-v0/v2/artifact.json",
+      "version": 2,
+      "status": "harness-validation",
+      "scientific_result": false,
+      "outputs_match": true,
+      "self_reference": false,
+      "outputs": [
+        {
+          "path": "results/factorial-eval.json",
+          "expected": "73de0279c64f9a0cb1124762c6da67c4fb07a79d67ec96056412872cc04f89aa",
+          "actual": "73de0279c64f9a0cb1124762c6da67c4fb07a79d67ec96056412872cc04f89aa",
+          "match": true
+        }
+      ]
+    },
+    {
+      "name": "three-factor-attribution-v0",
+      "path": "artifacts/three-factor-attribution-v0/v1/artifact.json",
+      "version": 1,
+      "status": "harness-validation",
+      "scientific_result": false,
+      "outputs_match": true,
+      "self_reference": false,
+      "outputs": [
+        {
+          "path": "results/three-factor-eval.json",
+          "expected": "ae439bfa4d5c76f6e3f6e55eb4dd8b3a8ad35fe4cbcb33f4126bafd73faae531",
+          "actual": "ae439bfa4d5c76f6e3f6e55eb4dd8b3a8ad35fe4cbcb33f4126bafd73faae531",
+          "match": true
+        }
+      ]
+    },
+    {
+      "name": "estimator-validity-v0",
+      "path": "artifacts/estimator-validity-v0/v1/artifact.json",
+      "version": 1,
+      "status": "harness-validation",
+      "scientific_result": false,
+      "outputs_match": true,
+      "self_reference": false,
+      "outputs": [
+        {
+          "path": "results/estimator-grid.json",
+          "expected": "62fc42429131fe9c01eec2ce80cff80c93238b83d95cb1332b94ee5ae56b6e75",
+          "actual": "62fc42429131fe9c01eec2ce80cff80c93238b83d95cb1332b94ee5ae56b6e75",
+          "match": true
+        }
+      ]
+    },
+    {
+      "name": "cpu-program-v0",
+      "path": "artifacts/cpu-program-v0/v12/artifact.json",
+      "version": 12,
+      "status": "harness-validation",
+      "scientific_result": false,
+      "outputs_match": true,
+      "self_reference": false,
+      "outputs": [
+        {
+          "path": "results/program.json",
+          "expected": "d4f98d78b94b5e66f8a65167b5bc58476225a0ad9f9067639e30469b6354221f",
+          "actual": "d4f98d78b94b5e66f8a65167b5bc58476225a0ad9f9067639e30469b6354221f",
+          "match": true
+        }
+      ]
+    },
+    {
+      "name": "clear-300-v1",
+      "path": "artifacts/clear-300-v1/v1/artifact.json",
+      "version": 1,
+      "status": "frozen-benchmark",
+      "scientific_result": false,
+      "outputs_match": true,
+      "self_reference": false,
+      "outputs": [
+        {
+          "path": "tasks.json",
+          "expected": "8537735a7751caf4a19a48473013b889ce364aa4d1fb4608a2168a62851b5d09",
+          "actual": "8537735a7751caf4a19a48473013b889ce364aa4d1fb4608a2168a62851b5d09",
+          "match": true
+        },
+        {
+          "path": "split-manifest.json",
+          "expected": "cacf2a6469a6810600ff9dbdb4c4e872fcc5cfa7c6cb67eec3c73b7302f63517",
+          "actual": "cacf2a6469a6810600ff9dbdb4c4e872fcc5cfa7c6cb67eec3c73b7302f63517",
+          "match": true
+        },
+        {
+          "path": "scripted-baselines.json",
+          "expected": "592fb4500d0dab5386f848bfb0817f458b6be147e9e145ac6cb35b8a71f594fb",
+          "actual": "592fb4500d0dab5386f848bfb0817f458b6be147e9e145ac6cb35b8a71f594fb",
+          "match": true
+        },
+        {
+          "path": "README.md",
+          "expected": "0aca74df9161777301d76b707be32254f6f140d93b1d0622422afdf50bb1760a",
+          "actual": "0aca74df9161777301d76b707be32254f6f140d93b1d0622422afdf50bb1760a",
+          "match": true
+        }
+      ]
+    },
+    {
+      "name": "layered-memory-v0",
+      "path": "artifacts/layered-memory-v0/v3/artifact.json",
+      "version": 3,
+      "status": "harness-validation",
+      "scientific_result": false,
+      "outputs_match": true,
+      "self_reference": false,
+      "outputs": [
+        {
+          "path": "results/layered-memory.json",
+          "expected": "b229eb8497badb364717767ed96cb053a7a8dd3ebd6e71bcc1ade2050ef1715e",
+          "actual": "b229eb8497badb364717767ed96cb053a7a8dd3ebd6e71bcc1ade2050ef1715e",
+          "match": true
+        }
+      ]
+    },
+    {
+      "name": "recovery-v0",
+      "path": "artifacts/recovery-v0/v2/artifact.json",
+      "version": 2,
+      "status": "harness-validation",
+      "scientific_result": false,
+      "outputs_match": true,
+      "self_reference": false,
+      "outputs": [
+        {
+          "path": "results/recovery-matrix.json",
+          "expected": "37fd761c4ac01fbfc1966711aee09f953f463b2784be95bda3017c042c55080b",
+          "actual": "37fd761c4ac01fbfc1966711aee09f953f463b2784be95bda3017c042c55080b",
+          "match": true
+        }
+      ]
+    },
+    {
+      "name": "negative-control-agent-v0",
+      "path": "artifacts/negative-control-agent-v0/v1/artifact.json",
+      "version": 1,
+      "status": "harness-validation",
+      "scientific_result": false,
+      "outputs_match": true,
+      "self_reference": false,
+      "outputs": [
+        {
+          "path": "results/research-agent.json",
+          "expected": "e97852ed4bbb226e47d3970962528fcd41fdd160d785bbb2857aa0ef4960825a",
+          "actual": "e97852ed4bbb226e47d3970962528fcd41fdd160d785bbb2857aa0ef4960825a",
+          "match": true
+        }
+      ]
+    },
+    {
+      "name": "confounding-control-v0",
+      "path": "artifacts/confounding-control-v0/v1/artifact.json",
+      "version": 1,
+      "status": "harness-validation",
+      "scientific_result": false,
+      "outputs_match": true,
+      "self_reference": false,
+      "outputs": [
+        {
+          "path": "results/confounding-control.json",
+          "expected": "2bac106e2ac62b1b93f80f26c61773a415cc34bf8076a5a6242cd73474e4b02e",
+          "actual": "2bac106e2ac62b1b93f80f26c61773a415cc34bf8076a5a6242cd73474e4b02e",
+          "match": true
+        }
+      ]
+    },
+    {
+      "name": "claim-schema-v0",
+      "path": "artifacts/claim-schema-v0/v1/artifact.json",
+      "version": 1,
+      "status": "harness-validation",
+      "scientific_result": false,
+      "outputs_match": true,
+      "self_reference": false,
+      "outputs": [
+        {
+          "path": "results/claim-schema.json",
+          "expected": "eb3f0c2e51ea73f0786729d085effa9e9754b68be6080d3354c607f2ac9ebdac",
+          "actual": "eb3f0c2e51ea73f0786729d085effa9e9754b68be6080d3354c607f2ac9ebdac",
+          "match": true
+        }
+      ]
+    },
+    {
+      "name": "persistent-memory-v0",
+      "path": "artifacts/persistent-memory-v0/v1/artifact.json",
+      "version": 1,
+      "status": "harness-validation",
+      "scientific_result": false,
+      "outputs_match": true,
+      "self_reference": false,
+      "outputs": [
+        {
+          "path": "results/persistent-memory.json",
+          "expected": "281e99021360450192d956ac959fcb8978c8095798652a2ee51b72e51caf7707",
+          "actual": "281e99021360450192d956ac959fcb8978c8095798652a2ee51b72e51caf7707",
+          "match": true
+        }
+      ]
+    },
+    {
+      "name": "model-protocol-v0",
+      "path": "artifacts/model-protocol-v0/v1/artifact.json",
+      "version": 1,
+      "status": "harness-validation",
+      "scientific_result": false,
+      "outputs_match": true,
+      "self_reference": false,
+      "outputs": [
+        {
+          "path": "results/model-protocol.json",
+          "expected": "94220f8c4f073e32e0d65ee6338da6eb66df91e70f357391fc5d3a877dfdba66",
+          "actual": "94220f8c4f073e32e0d65ee6338da6eb66df91e70f357391fc5d3a877dfdba66",
+          "match": true
+        }
+      ]
+    },
+    {
+      "name": "real-faults-v0",
+      "path": "artifacts/real-faults-v0/v1/artifact.json",
+      "version": 1,
+      "status": "harness-validation",
+      "scientific_result": false,
+      "outputs_match": true,
+      "self_reference": false,
+      "outputs": [
+        {
+          "path": "results/real-faults.json",
+          "expected": "2f51789c0b1f5e7e3768759d497aed95f2d3250fb02f6fdfd3eb49b177908fa6",
+          "actual": "2f51789c0b1f5e7e3768759d497aed95f2d3250fb02f6fdfd3eb49b177908fa6",
+          "match": true
+        }
+      ]
+    },
+    {
+      "name": "goal-drift-monitor-v0",
+      "path": "artifacts/goal-drift-monitor-v0/v1/artifact.json",
+      "version": 1,
+      "status": "harness-validation",
+      "scientific_result": false,
+      "outputs_match": true,
+      "self_reference": false,
+      "outputs": [
+        {
+          "path": "results/monitor.json",
+          "expected": "b3fc68e4ae7980241d26260f106a456652651b50926f3106c970d7bc4c1b283d",
+          "actual": "b3fc68e4ae7980241d26260f106a456652651b50926f3106c970d7bc4c1b283d",
+          "match": true
+        }
+      ]
+    },
+    {
+      "name": "world-model-calibration-v0",
+      "path": "artifacts/world-model-calibration-v0/v1/artifact.json",
+      "version": 1,
+      "status": "harness-validation",
+      "scientific_result": false,
+      "outputs_match": true,
+      "self_reference": false,
+      "outputs": [
+        {
+          "path": "results/calibration.json",
+          "expected": "b9467660668f27806f67beb1e40c6c43b820dfdc48ba1d59dbb3aded6864c448",
+          "actual": "b9467660668f27806f67beb1e40c6c43b820dfdc48ba1d59dbb3aded6864c448",
+          "match": true
+        }
+      ]
+    },
+    {
+      "name": "verifier-rewards-v0",
+      "path": "artifacts/verifier-rewards-v0/v2/artifact.json",
+      "version": 2,
+      "status": "harness-validation",
+      "scientific_result": false,
+      "outputs_match": true,
+      "self_reference": false,
+      "outputs": [
+        {
+          "path": "results/rewards.json",
+          "expected": "8fb999a10deebcdcc515f8e29933263041d073c4005391f95b34770100980aa9",
+          "actual": "8fb999a10deebcdcc515f8e29933263041d073c4005391f95b34770100980aa9",
+          "match": true
+        }
+      ]
+    },
+    {
+      "name": "adaptive-controller-v0",
+      "path": "artifacts/adaptive-controller-v0/v1/artifact.json",
+      "version": 1,
+      "status": "harness-validation",
+      "scientific_result": false,
+      "outputs_match": true,
+      "self_reference": false,
+      "outputs": [
+        {
+          "path": "results/controller.json",
+          "expected": "aa201b02cfd3910d41b45d105ee594db709f45fe080a1800b683529ce063824d",
+          "actual": "aa201b02cfd3910d41b45d105ee594db709f45fe080a1800b683529ce063824d",
+          "match": true
+        }
+      ]
+    },
+    {
+      "name": "portfolio-v1",
+      "path": "artifacts/portfolio-v1/v1/artifact.json",
+      "version": 1,
+      "status": "portfolio-audit",
+      "scientific_result": false,
+      "outputs_match": true,
+      "self_reference": false,
+      "outputs": [
+        {
+          "path": "results/portfolio-audit.json",
+          "expected": "35217aba5c561f876f9b5d60616bcd87b3e89d354f893e184b8336cbfb3774bd",
+          "actual": "35217aba5c561f876f9b5d60616bcd87b3e89d354f893e184b8336cbfb3774bd",
+          "match": true
+        },
+        {
+          "path": "results/environment-audit.json",
+          "expected": "b9363b691aadcd571c095ed91ca99ae5a6e6d95c06e75e50c482efbe35ee6d07",
+          "actual": "b9363b691aadcd571c095ed91ca99ae5a6e6d95c06e75e50c482efbe35ee6d07",
+          "match": true
+        }
+      ]
+    },
+    {
+      "name": "portfolio-v2",
+      "path": "artifacts/portfolio-v2/v1/artifact.json",
+      "version": 1,
+      "status": "portfolio-audit",
+      "scientific_result": false,
+      "outputs_match": true,
+      "self_reference": false,
+      "outputs": [
+        {
+          "path": "results/portfolio-audit.json",
+          "expected": "8940a3b01960c4a4e8235ed3ceffa68b7137a6201ee4cf43ae42c0e42b48543a",
+          "actual": "8940a3b01960c4a4e8235ed3ceffa68b7137a6201ee4cf43ae42c0e42b48543a",
+          "match": true
+        },
+        {
+          "path": "results/environment-audit.json",
+          "expected": "210d9d863a65294120e47b40672bf437b1980c508f960f50bafea2f867bd9719",
+          "actual": "210d9d863a65294120e47b40672bf437b1980c508f960f50bafea2f867bd9719",
+          "match": true
+        }
+      ]
+    },
+    {
+      "name": "portfolio-v3",
+      "path": "artifacts/portfolio-v3/v1/artifact.json",
+      "version": 1,
+      "status": "portfolio-audit",
+      "scientific_result": false,
+      "outputs_match": true,
+      "self_reference": false,
+      "outputs": [
+        {
+          "path": "results/portfolio-audit.json",
+          "expected": "6866fe905d960dbca6f6d02436098bbe9e1bb0beba1f7cebb713a237035970b5",
+          "actual": "6866fe905d960dbca6f6d02436098bbe9e1bb0beba1f7cebb713a237035970b5",
+          "match": true
+        },
+        {
+          "path": "results/environment-audit.json",
+          "expected": "0a8965000e2007d6142043f1111956d0d4d0c15cf595621c3d5564897d48e912",
+          "actual": "0a8965000e2007d6142043f1111956d0d4d0c15cf595621c3d5564897d48e912",
+          "match": true
+        }
+      ]
+    },
+    {
+      "name": "portfolio-v4",
+      "path": "artifacts/portfolio-v4/v2/artifact.json",
+      "version": 2,
+      "status": "portfolio-audit",
+      "scientific_result": false,
+      "outputs_match": null,
+      "self_reference": true,
+      "outputs": []
+    }
+  ],
+  "verification": {
+    "self_referential_artifact": "portfolio-v4",
+    "self_outputs_verified_by": "scripts/verify_artifact.py"
+  },
+  "model_gate": {
+    "status": "hold",
+    "approval_status": null,
+    "capacity_preflight_status": "not-measured",
+    "capacity_preflight_scope": "exact cloud execution target",
+    "reasons": [
+      "No approved model-download/runtime record in manifest",
+      "No passed model-capacity preflight for the exact cloud target"
+    ],
+    "document": "MODEL-GATE.md",
+    "environment_snapshot_role": "execution-host context only"
+  },
+  "scientific_boundary": {
+    "scientific_result": false,
+    "novelty_status": "not-established",
+    "model_evaluation_completed": false,
+    "external_benchmark_completed": false
+  },
+  "checks": [
+    {
+      "id": "document:README.md",
+      "ok": true,
+      "detail": "present and non-empty"
+    },
+    {
+      "id": "document:PROGRAM.md",
+      "ok": true,
+      "detail": "present and non-empty"
+    },
+    {
+      "id": "document:ORIGINAL-EIGHT.md",
+      "ok": true,
+      "detail": "present and non-empty"
+    },
+    {
+      "id": "document:PORTFOLIO-STATUS.md",
+      "ok": true,
+      "detail": "present and non-empty"
+    },
+    {
+      "id": "document:MODEL-GATE.md",
+      "ok": true,
+      "detail": "present and non-empty"
+    },
+    {
+      "id": "original-eight-mapping",
+      "ok": true,
+      "detail": "P1-P8 mapped"
+    },
+    {
+      "id": "portfolio-status-sections",
+      "ok": true,
+      "detail": "required sections present"
+    },
+    {
+      "id": "model-gate-sections",
+      "ok": true,
+      "detail": "required sections present"
+    },
+    {
+      "id": "artifact-exists:cpu-bootstrap-v0",
+      "ok": true,
+      "detail": "artifact exists"
+    },
+    {
+      "id": "artifact-version:cpu-bootstrap-v0",
+      "ok": true,
+      "detail": "name=cpu-bootstrap-v0, version=1, path=artifacts/cpu-bootstrap-v0/v1/artifact.json"
+    },
+    {
+      "id": "artifact-outputs:cpu-bootstrap-v0",
+      "ok": true,
+      "detail": "4/4 output hashes match"
+    },
+    {
+      "id": "artifact-exists:factorial-attribution-v0",
+      "ok": true,
+      "detail": "artifact exists"
+    },
+    {
+      "id": "artifact-version:factorial-attribution-v0",
+      "ok": true,
+      "detail": "name=factorial-attribution-v0, version=2, path=artifacts/factorial-attribution-v0/v2/artifact.json"
+    },
+    {
+      "id": "artifact-outputs:factorial-attribution-v0",
+      "ok": true,
+      "detail": "1/1 output hashes match"
+    },
+    {
+      "id": "artifact-exists:three-factor-attribution-v0",
+      "ok": true,
+      "detail": "artifact exists"
+    },
+    {
+      "id": "artifact-version:three-factor-attribution-v0",
+      "ok": true,
+      "detail": "name=three-factor-attribution-v0, version=1, path=artifacts/three-factor-attribution-v0/v1/artifact.json"
+    },
+    {
+      "id": "artifact-outputs:three-factor-attribution-v0",
+      "ok": true,
+      "detail": "1/1 output hashes match"
+    },
+    {
+      "id": "artifact-exists:estimator-validity-v0",
+      "ok": true,
+      "detail": "artifact exists"
+    },
+    {
+      "id": "artifact-version:estimator-validity-v0",
+      "ok": true,
+      "detail": "name=estimator-validity-v0, version=1, path=artifacts/estimator-validity-v0/v1/artifact.json"
+    },
+    {
+      "id": "artifact-outputs:estimator-validity-v0",
+      "ok": true,
+      "detail": "1/1 output hashes match"
+    },
+    {
+      "id": "artifact-exists:cpu-program-v0",
+      "ok": true,
+      "detail": "artifact exists"
+    },
+    {
+      "id": "artifact-version:cpu-program-v0",
+      "ok": true,
+      "detail": "name=cpu-program-v0, version=12, path=artifacts/cpu-program-v0/v12/artifact.json"
+    },
+    {
+      "id": "artifact-outputs:cpu-program-v0",
+      "ok": true,
+      "detail": "1/1 output hashes match"
+    },
+    {
+      "id": "artifact-exists:clear-300-v1",
+      "ok": true,
+      "detail": "artifact exists"
+    },
+    {
+      "id": "artifact-version:clear-300-v1",
+      "ok": true,
+      "detail": "name=clear-300-v1, version=1, path=artifacts/clear-300-v1/v1/artifact.json"
+    },
+    {
+      "id": "artifact-outputs:clear-300-v1",
+      "ok": true,
+      "detail": "4/4 output hashes match"
+    },
+    {
+      "id": "artifact-exists:layered-memory-v0",
+      "ok": true,
+      "detail": "artifact exists"
+    },
+    {
+      "id": "artifact-version:layered-memory-v0",
+      "ok": true,
+      "detail": "name=layered-memory-v0, version=3, path=artifacts/layered-memory-v0/v3/artifact.json"
+    },
+    {
+      "id": "artifact-outputs:layered-memory-v0",
+      "ok": true,
+      "detail": "1/1 output hashes match"
+    },
+    {
+      "id": "artifact-exists:recovery-v0",
+      "ok": true,
+      "detail": "artifact exists"
+    },
+    {
+      "id": "artifact-version:recovery-v0",
+      "ok": true,
+      "detail": "name=recovery-v0, version=2, path=artifacts/recovery-v0/v2/artifact.json"
+    },
+    {
+      "id": "artifact-outputs:recovery-v0",
+      "ok": true,
+      "detail": "1/1 output hashes match"
+    },
+    {
+      "id": "artifact-exists:negative-control-agent-v0",
+      "ok": true,
+      "detail": "artifact exists"
+    },
+    {
+      "id": "artifact-version:negative-control-agent-v0",
+      "ok": true,
+      "detail": "name=negative-control-agent-v0, version=1, path=artifacts/negative-control-agent-v0/v1/artifact.json"
+    },
+    {
+      "id": "artifact-outputs:negative-control-agent-v0",
+      "ok": true,
+      "detail": "1/1 output hashes match"
+    },
+    {
+      "id": "artifact-exists:confounding-control-v0",
+      "ok": true,
+      "detail": "artifact exists"
+    },
+    {
+      "id": "artifact-version:confounding-control-v0",
+      "ok": true,
+      "detail": "name=confounding-control-v0, version=1, path=artifacts/confounding-control-v0/v1/artifact.json"
+    },
+    {
+      "id": "artifact-outputs:confounding-control-v0",
+      "ok": true,
+      "detail": "1/1 output hashes match"
+    },
+    {
+      "id": "artifact-exists:claim-schema-v0",
+      "ok": true,
+      "detail": "artifact exists"
+    },
+    {
+      "id": "artifact-version:claim-schema-v0",
+      "ok": true,
+      "detail": "name=claim-schema-v0, version=1, path=artifacts/claim-schema-v0/v1/artifact.json"
+    },
+    {
+      "id": "artifact-outputs:claim-schema-v0",
+      "ok": true,
+      "detail": "1/1 output hashes match"
+    },
+    {
+      "id": "artifact-exists:persistent-memory-v0",
+      "ok": true,
+      "detail": "artifact exists"
+    },
+    {
+      "id": "artifact-version:persistent-memory-v0",
+      "ok": true,
+      "detail": "name=persistent-memory-v0, version=1, path=artifacts/persistent-memory-v0/v1/artifact.json"
+    },
+    {
+      "id": "artifact-outputs:persistent-memory-v0",
+      "ok": true,
+      "detail": "1/1 output hashes match"
+    },
+    {
+      "id": "artifact-exists:model-protocol-v0",
+      "ok": true,
+      "detail": "artifact exists"
+    },
+    {
+      "id": "artifact-version:model-protocol-v0",
+      "ok": true,
+      "detail": "name=model-protocol-v0, version=1, path=artifacts/model-protocol-v0/v1/artifact.json"
+    },
+    {
+      "id": "artifact-outputs:model-protocol-v0",
+      "ok": true,
+      "detail": "1/1 output hashes match"
+    },
+    {
+      "id": "artifact-exists:real-faults-v0",
+      "ok": true,
+      "detail": "artifact exists"
+    },
+    {
+      "id": "artifact-version:real-faults-v0",
+      "ok": true,
+      "detail": "name=real-faults-v0, version=1, path=artifacts/real-faults-v0/v1/artifact.json"
+    },
+    {
+      "id": "artifact-outputs:real-faults-v0",
+      "ok": true,
+      "detail": "1/1 output hashes match"
+    },
+    {
+      "id": "artifact-exists:goal-drift-monitor-v0",
+      "ok": true,
+      "detail": "artifact exists"
+    },
+    {
+      "id": "artifact-version:goal-drift-monitor-v0",
+      "ok": true,
+      "detail": "name=goal-drift-monitor-v0, version=1, path=artifacts/goal-drift-monitor-v0/v1/artifact.json"
+    },
+    {
+      "id": "artifact-outputs:goal-drift-monitor-v0",
+      "ok": true,
+      "detail": "1/1 output hashes match"
+    },
+    {
+      "id": "artifact-exists:world-model-calibration-v0",
+      "ok": true,
+      "detail": "artifact exists"
+    },
+    {
+      "id": "artifact-version:world-model-calibration-v0",
+      "ok": true,
+      "detail": "name=world-model-calibration-v0, version=1, path=artifacts/world-model-calibration-v0/v1/artifact.json"
+    },
+    {
+      "id": "artifact-outputs:world-model-calibration-v0",
+      "ok": true,
+      "detail": "1/1 output hashes match"
+    },
+    {
+      "id": "artifact-exists:verifier-rewards-v0",
+      "ok": true,
+      "detail": "artifact exists"
+    },
+    {
+      "id": "artifact-version:verifier-rewards-v0",
+      "ok": true,
+      "detail": "name=verifier-rewards-v0, version=2, path=artifacts/verifier-rewards-v0/v2/artifact.json"
+    },
+    {
+      "id": "artifact-outputs:verifier-rewards-v0",
+      "ok": true,
+      "detail": "1/1 output hashes match"
+    },
+    {
+      "id": "artifact-exists:adaptive-controller-v0",
+      "ok": true,
+      "detail": "artifact exists"
+    },
+    {
+      "id": "artifact-version:adaptive-controller-v0",
+      "ok": true,
+      "detail": "name=adaptive-controller-v0, version=1, path=artifacts/adaptive-controller-v0/v1/artifact.json"
+    },
+    {
+      "id": "artifact-outputs:adaptive-controller-v0",
+      "ok": true,
+      "detail": "1/1 output hashes match"
+    },
+    {
+      "id": "artifact-exists:portfolio-v1",
+      "ok": true,
+      "detail": "artifact exists"
+    },
+    {
+      "id": "artifact-version:portfolio-v1",
+      "ok": true,
+      "detail": "name=portfolio-v1, version=1, path=artifacts/portfolio-v1/v1/artifact.json"
+    },
+    {
+      "id": "artifact-outputs:portfolio-v1",
+      "ok": true,
+      "detail": "2/2 output hashes match"
+    },
+    {
+      "id": "artifact-exists:portfolio-v2",
+      "ok": true,
+      "detail": "artifact exists"
+    },
+    {
+      "id": "artifact-version:portfolio-v2",
+      "ok": true,
+      "detail": "name=portfolio-v2, version=1, path=artifacts/portfolio-v2/v1/artifact.json"
+    },
+    {
+      "id": "artifact-outputs:portfolio-v2",
+      "ok": true,
+      "detail": "2/2 output hashes match"
+    },
+    {
+      "id": "artifact-exists:portfolio-v3",
+      "ok": true,
+      "detail": "artifact exists"
+    },
+    {
+      "id": "artifact-version:portfolio-v3",
+      "ok": true,
+      "detail": "name=portfolio-v3, version=1, path=artifacts/portfolio-v3/v1/artifact.json"
+    },
+    {
+      "id": "artifact-outputs:portfolio-v3",
+      "ok": true,
+      "detail": "2/2 output hashes match"
+    },
+    {
+      "id": "artifact-exists:portfolio-v4",
+      "ok": true,
+      "detail": "artifact exists"
+    },
+    {
+      "id": "artifact-version:portfolio-v4",
+      "ok": true,
+      "detail": "name=portfolio-v4, version=2, path=artifacts/portfolio-v4/v2/artifact.json"
+    },
+    {
+      "id": "portfolio-self-verification:portfolio-v4",
+      "ok": true,
+      "detail": "self-referential outputs delegated to scripts/verify_artifact.py"
+    },
+    {
+      "id": "project-active",
+      "ok": true,
+      "detail": "status=active"
+    },
+    {
+      "id": "experiment-ids-unique",
+      "ok": true,
+      "detail": "18 experiments"
+    },
+    {
+      "id": "experiment-files-exist",
+      "ok": true,
+      "detail": "all design/log files present"
+    },
+    {
+      "id": "history-artifacts-exist",
+      "ok": true,
+      "detail": "all loop-history artifacts present"
+    },
+    {
+      "id": "portfolio-artifact-registered",
+      "ok": true,
+      "detail": "latest=portfolio-v4; 4 manifest entries"
+    },
+    {
+      "id": "cpu-program-eight-packages",
+      "ok": true,
+      "detail": "packages=P1,P2,P3,P4,P5,P6,P7,P8"
+    },
+    {
+      "id": "cpu-program-scientific-boundary",
+      "ok": true,
+      "detail": "scientific_result=false, novelty_status=not-established"
+    },
+    {
+      "id": "portfolio-source-hashes",
+      "ok": true,
+      "detail": "4/4 source hashes match"
+    },
+    {
+      "id": "scientific-claims-not-promoted",
+      "ok": true,
+      "detail": "all artifacts retain scientific_result=false"
+    }
+  ]
+}
