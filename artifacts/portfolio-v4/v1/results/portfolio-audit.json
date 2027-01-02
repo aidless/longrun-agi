@@ -829,7 +829,7 @@
       "ok": true
     },
     {
-      "detail": "10/10 source hashes match",
+      "detail": "4/4 source hashes match",
       "id": "portfolio-source-hashes",
       "ok": true
     },
@@ -848,7 +848,7 @@
     "verified_outputs": 30,
     "work_packages": 8
   },
-  "generated_at": "2026-10-29T08:58:31.444036+00:00",
+  "generated_at": "2026-12-05T04:17:21.754003+00:00",
   "integrity_ok": true,
   "model_gate": {
     "approval_status": null,
