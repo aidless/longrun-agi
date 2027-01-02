@@ -1,0 +1,26 @@
+{
+  "name": "portfolio-v4",
+  "version": 3,
+  "supersedes": "artifacts/portfolio-v4/v2/artifact.json",
+  "status": "portfolio-audit",
+  "scientific_result": false,
+  "novelty_status": "not-established",
+  "inputs": {
+    "source_sha256": {
+      "scripts/audit_portfolio.py": "56db35a8d7dff96654462da2f5e1b026bcc32636306e28ec12a70417bfc23854",
+      "tests/test_portfolio.py": "727fe9512f4ec450ef0ad6d756d912e758940f517987c580082071faa027d15a",
+      "Makefile": "79ba56f77bbc26ec3bae2c93b0cc754ff730d3900a058c9578a555a58db7d5d2",
+      ".github/workflows/ci.yml": "0cea160d6bc60dc83b7d8b739a8945e7d39cf95d112cb78279c25db168e6c3bf"
+    }
+  },
+  "commands": [
+    "python3 scripts/audit_portfolio.py --check",
+    "python3 -m pytest -o addopts= tests/test_portfolio.py -q",
+    "make verify"
+  ],
+  "outputs": {
+    "results/environment-audit.json": "c8106e58d863850da5fcb8ebe6ce65ca7d952d9dc1635d8b52cd270236ffa1cb",
+    "results/portfolio-audit.json": "46cc32d2aaea8f29fc0ae735f87a48aa8ed75a8e0f501c461684b4007e4ffacd"
+  },
+  "created_at": "2027-01-02T14:51:53.584832+00:00"
+}
