@@ -45,8 +45,10 @@ def test_pages_workflow_has_minimal_permissions_and_no_build_dependency():
     workflow = (ROOT / ".github/workflows/pages.yml").read_text(encoding="utf-8")
     assert "pages: write" in workflow
     assert "id-token: write" in workflow
-    assert "actions/upload-pages-artifact@v4" in workflow
-    assert "actions/deploy-pages@v4" in workflow
+    assert any(line.strip().removeprefix("- ").split(" #")[0] == "uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9"
+               for line in workflow.splitlines())
+    assert any(line.strip().removeprefix("- ").split(" #")[0] == "uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346"
+               for line in workflow.splitlines())
     assert "npm install" not in workflow
     assert "pip install" not in workflow
 
