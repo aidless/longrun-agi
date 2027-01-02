@@ -151,3 +151,4 @@ verify:
 	$(PYTHON) scripts/verify_artifact.py artifacts/portfolio-v3/v1
 	$(PYTHON) scripts/verify_artifact.py artifacts/portfolio-v4/v1
 	$(PYTHON) scripts/verify_artifact.py artifacts/portfolio-v4/v2
+	$(PYTHON) scripts/verify_artifact.py artifacts/portfolio-v4/v3

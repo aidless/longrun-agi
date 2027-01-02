@@ -915,7 +915,7 @@
     },
     {
       "name": "portfolio-v4",
-      "latestVersion": 2,
+      "latestVersion": 3,
       "status": "portfolio-audit",
       "scientific_result": false,
       "novelty_status": "not-established",
@@ -923,8 +923,8 @@
       "unit_tests": "See CI for this revision",
       "portfolio_checks": "83/83",
       "model_gate": "hold",
-      "environment_audit": "artifacts/portfolio-v4/v2/results/environment-audit.json",
-      "path": "artifacts/portfolio-v4/v2/artifact.json"
+      "environment_audit": "artifacts/portfolio-v4/v3/results/environment-audit.json",
+      "path": "artifacts/portfolio-v4/v3/artifact.json"
     }
   ],
   "reviews": []
