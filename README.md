@@ -1,5 +1,8 @@
 # LongRun-AGI
 
+**2027-01-01 · [Portfolio audit v4, revision 2](artifacts/portfolio-v4/v2/README.md)** — 83/83 integrity checks passed. Model evaluation remains on HOLD. Earlier results below are dated snapshots.
+
+
 > **English TL;DR**: A CPU-first benchmark and evidence harness for long-horizon agents: frozen task splits, fault-recovery matrices, factorial attribution, and a portfolio integrity audit — all runnable without a GPU or model API. The audit is deliberately fail-closed (`model_gate: hold`), and the deterministic portfolio test failures are kept visible rather than skipped. This repository records local research evidence, not external benchmark validity or model capability.
 
 [![CI](https://github.com/aidless/longrun-agi/actions/workflows/ci.yml/badge.svg)](https://github.com/aidless/longrun-agi/actions/workflows/ci.yml)
