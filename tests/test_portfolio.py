@@ -54,8 +54,8 @@ def test_manifest_registers_portfolio_audit_artifact():
         for artifact in manifest["artifacts"]
         if artifact["name"] == "portfolio-v4"
     )
-    assert portfolio["latestVersion"] == 2
-    assert portfolio["path"] == "artifacts/portfolio-v4/v2/artifact.json"
+    assert portfolio["latestVersion"] == 4
+    assert portfolio["path"] == "artifacts/portfolio-v4/v4/artifact.json"
     assert portfolio["scientific_result"] is False
     assert portfolio["status"] == "portfolio-audit"
 
@@ -73,6 +73,10 @@ def test_latest_portfolio_entry_uses_numeric_family_version():
 
 def test_audit_check_mode_does_not_rewrite_sealed_outputs():
     outputs = (
+        ROOT / "artifacts/portfolio-v4/v4/results/portfolio-audit.json",
+        ROOT / "artifacts/portfolio-v4/v4/results/environment-audit.json",
+        ROOT / "artifacts/portfolio-v4/v3/results/portfolio-audit.json",
+        ROOT / "artifacts/portfolio-v4/v3/results/environment-audit.json",
         ROOT / "artifacts/portfolio-v4/v2/results/portfolio-audit.json",
         ROOT / "artifacts/portfolio-v4/v2/results/environment-audit.json",
         ROOT / "artifacts/portfolio-v4/v1/results/portfolio-audit.json",
