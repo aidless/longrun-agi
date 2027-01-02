@@ -9,10 +9,31 @@ from pathlib import Path
 def verify(root: Path) -> dict:
     artifact_path = root / "artifact.json"
     artifact = json.loads(artifact_path.read_text(encoding="utf-8"))
+    outputs = artifact.get("outputs") or {}
+    if not outputs:
+        # 空 outputs 的工件会让 all() 恒真——门必须能失败，否则是装饰。
+        return {
+            "artifact": str(artifact_path),
+            "checks": [],
+            "all_match": False,
+            "error": "artifact declares no outputs: verification would vacuously pass",
+        }
     checks: list[dict] = []
-    for relative_path, expected in artifact["outputs"].items():
+    for relative_path, expected in outputs.items():
         path = root / relative_path
-        actual = hashlib.sha256(path.read_bytes()).hexdigest()
+        try:
+            actual = hashlib.sha256(path.read_bytes()).hexdigest()
+        except OSError as exc:
+            checks.append(
+                {
+                    "path": relative_path,
+                    "expected": expected,
+                    "actual": None,
+                    "match": False,
+                    "error": "%s: %s" % (type(exc).__name__, exc),
+                }
+            )
+            continue
         checks.append(
             {
                 "path": relative_path,
@@ -24,7 +45,7 @@ def verify(root: Path) -> dict:
     return {
         "artifact": str(artifact_path),
         "checks": checks,
-        "all_match": all(check["match"] for check in checks),
+        "all_match": bool(checks) and all(check["match"] for check in checks),
     }
 
 
